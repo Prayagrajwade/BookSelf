@@ -1,0 +1,42 @@
+<div class="book-list-container">
+  <div class="page-header">
+    <h1 class="page-title">📚 Book Catalog</h1>
+    <div class="header-actions">
+      <span class="live-badge">🔴 Live Prices</span>
+      <button class="btn btn-primary" routerLink="/books/new">+ Add Book</button>
+    </div>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-spinner">
+    <div class="spinner"></div>
+    <p>Loading books...</p>
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-error">{{ errorMessage }}</div>
+
+  <div *ngIf="!isLoading && books.length === 0" class="empty-state">
+    <p>No books found. Add your first book!</p>
+  </div>
+
+  <div class="book-grid" *ngIf="!isLoading && books.length > 0">
+    <div
+      class="book-card"
+      *ngFor="let book of books; trackBy: trackByBookId"
+      (click)="onViewDetail(book)"
+    >
+      <div class="book-card-header">
+        <h3 class="book-title">{{ book.title }}</h3>
+        <span class="book-genre">{{ book.genre }}</span>
+      </div>
+      <div class="book-card-body">
+        <p class="book-author">by {{ book.authorName }}</p>
+        <p class="book-isbn">ISBN: {{ book.isbn }}</p>
+        <p class="book-description">{{ book.description | slice:0:120 }}...</p>
+      </div>
+      <div class="book-card-footer">
+        <span class="book-price">{{ book.price | currency }}</span>
+        <span class="book-date">{{ book.publishedAt | date:'mediumDate' }}</span>
+      </div>
+    </div>
+  </div>
+</div>

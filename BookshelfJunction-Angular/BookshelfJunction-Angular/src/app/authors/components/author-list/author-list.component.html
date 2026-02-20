@@ -1,0 +1,19 @@
+<div class="author-list-container">
+  <div class="page-header">
+    <h1>✍️ Authors</h1>
+    <button class="btn btn-primary" routerLink="/authors/new">+ Add Author</button>
+  </div>
+
+  <div *ngIf="isLoading" class="loading">Loading authors...</div>
+
+  <div class="author-grid" *ngIf="!isLoading">
+    <div class="author-card" *ngFor="let author of authors">
+      <div class="author-avatar">{{ author.firstName[0] }}{{ author.lastName[0] }}</div>
+      <div class="author-info">
+        <h3>{{ author.fullName }}</h3>
+        <p class="author-email">{{ author.email }}</p>
+        <p class="author-bio">{{ author.bio | slice:0:100 }}...</p>
+      </div>
+    </div>
+  </div>
+</div>

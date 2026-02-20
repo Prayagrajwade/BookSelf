@@ -1,0 +1,39 @@
+.dashboard-container { padding: 2rem; max-width: 1200px; margin: 0 auto; }
+
+.dashboard-header {
+  display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem;
+  h1 { font-size: 2rem; font-weight: 800; color: #1a202c; }
+  p { color: #718096; margin-top: 0.25rem; }
+}
+
+.btn-logout {
+  padding: 0.5rem 1.2rem; border-radius: 8px; border: 1px solid #e2e8f0;
+  background: white; color: #e53e3e; font-weight: 600; cursor: pointer;
+  &:hover { background: #fff5f5; }
+}
+
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+
+.stat-card {
+  background: white; border-radius: 16px; padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: flex; align-items: center; gap: 1rem;
+  border-left: 4px solid transparent;
+  &.stat-books { border-left-color: #4f46e5; }
+  &.stat-authors { border-left-color: #0891b2; }
+  &.stat-price { border-left-color: #2f855a; }
+}
+
+.stat-icon { font-size: 2rem; }
+.stat-info { display: flex; flex-direction: column; }
+.stat-value { font-size: 1.75rem; font-weight: 800; color: #1a202c; }
+.stat-label { color: #718096; font-size: 0.875rem; }
+
+.nav-cards { display: flex; gap: 1rem; }
+.nav-card {
+  flex: 1; background: white; border-radius: 12px; padding: 1.5rem;
+  display: flex; align-items: center; gap: 1rem; text-decoration: none;
+  color: #1a202c; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  border: 1px solid #e2e8f0; transition: all 0.2s;
+  .nav-icon { font-size: 1.75rem; }
+  &:hover { border-color: #4f46e5; transform: translateY(-2px); }
+}

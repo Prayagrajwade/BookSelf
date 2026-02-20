@@ -1,0 +1,153 @@
+<div class="book-form-container">
+  <div class="form-header">
+    <button class="btn-back" (click)="onCancel()">← Back</button>
+    <h1 class="form-title">{{ isEditMode ? 'Edit Book' : 'Add New Book' }}</h1>
+  </div>
+
+  <div class="form-card">
+    <form [formGroup]="bookForm" (ngSubmit)="onSubmit()">
+      
+      <!-- Title -->
+      <div class="form-group">
+        <label for="title">Title *</label>
+        <input
+          id="title"
+          type="text"
+          formControlName="title"
+          placeholder="Enter book title"
+          class="form-control"
+          [class.error]="hasError('title')"
+        />
+        <span class="error-message" *ngIf="hasError('title')">
+          {{ getErrorMessage('title') }}
+        </span>
+      </div>
+
+      <!-- ISBN -->
+      <div class="form-group">
+        <label for="isbn">ISBN *</label>
+        <input
+          id="isbn"
+          type="text"
+          formControlName="isbn"
+          placeholder="Enter ISBN (10-13 digits)"
+          class="form-control"
+          [class.error]="hasError('isbn')"
+        />
+        <span class="error-message" *ngIf="hasError('isbn')">
+          {{ getErrorMessage('isbn') }}
+        </span>
+      </div>
+
+      <!-- Price and Genre (2 columns) -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="price">Price (USD) *</label>
+          <input
+            id="price"
+            type="number"
+            step="0.01"
+            formControlName="price"
+            placeholder="0.00"
+            class="form-control"
+            [class.error]="hasError('price')"
+          />
+          <span class="error-message" *ngIf="hasError('price')">
+            {{ getErrorMessage('price') }}
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label for="genre">Genre *</label>
+          <input
+            id="genre"
+            type="text"
+            formControlName="genre"
+            placeholder="e.g., Fiction, Fantasy"
+            class="form-control"
+            [class.error]="hasError('genre')"
+          />
+          <span class="error-message" *ngIf="hasError('genre')">
+            {{ getErrorMessage('genre') }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Author -->
+      <div class="form-group">
+        <label for="authorId">Author *</label>
+        <select
+          id="authorId"
+          formControlName="authorId"
+          class="form-control"
+          [class.error]="hasError('authorId')"
+        >
+          <option value="">-- Select Author --</option>
+          <option *ngFor="let author of authors" [value]="author.id">
+            {{ author.fullName }}
+          </option>
+        </select>
+        <span class="error-message" *ngIf="hasError('authorId')">
+          Please select an author
+        </span>
+      </div>
+
+      <!-- Published Date -->
+      <div class="form-group">
+        <label for="publishedAt">Published Date *</label>
+        <input
+          id="publishedAt"
+          type="date"
+          formControlName="publishedAt"
+          class="form-control"
+          [class.error]="hasError('publishedAt')"
+        />
+        <span class="error-message" *ngIf="hasError('publishedAt')">
+          {{ getErrorMessage('publishedAt') }}
+        </span>
+      </div>
+
+      <!-- Description -->
+      <div class="form-group">
+        <label for="description">Description *</label>
+        <textarea
+          id="description"
+          formControlName="description"
+          placeholder="Enter book description"
+          rows="4"
+          class="form-control"
+          [class.error]="hasError('description')"
+        ></textarea>
+        <span class="error-message" *ngIf="hasError('description')">
+          {{ getErrorMessage('description') }}
+        </span>
+      </div>
+
+      <!-- Error Message -->
+      <div class="alert alert-error" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="form-actions">
+        <button
+          type="button"
+          class="btn btn-secondary"
+          (click)="onCancel()"
+          [disabled]="isSubmitting"
+        >
+          Cancel
+        </button>
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="bookForm.invalid || isSubmitting"
+        >
+          <span *ngIf="!isSubmitting">{{ isEditMode ? 'Update Book' : 'Create Book' }}</span>
+          <span *ngIf="isSubmitting">Saving...</span>
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

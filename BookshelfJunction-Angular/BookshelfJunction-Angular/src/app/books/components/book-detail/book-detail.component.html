@@ -1,0 +1,61 @@
+<div class="book-detail-container">
+  <div *ngIf="isLoading" class="loading">
+    <div class="spinner"></div>
+  </div>
+
+  <ng-container *ngIf="!isLoading && book">
+    <div class="detail-header">
+      <button class="btn btn-back" (click)="onBack()">← Back</button>
+      <div class="header-actions">
+        <button class="btn btn-edit" (click)="onEdit()">✏️ Edit</button>
+        <button class="btn btn-danger" (click)="onDelete()">🗑️ Delete</button>
+      </div>
+    </div>
+
+    <div class="detail-card">
+      <div class="detail-main">
+        <div class="book-meta">
+          <span class="genre-badge">{{ book.genre }}</span>
+        </div>
+        <h1 class="book-title">{{ book.title }}</h1>
+        <p class="author-name">by {{ book.authorName }}</p>
+        <p class="isbn">ISBN: {{ book.isbn }}</p>
+
+        <div class="price-display">
+          <span class="current-price">{{ book.price | currency }}</span>
+          <span class="price-label">Current Price (Updates every 5s)</span>
+        </div>
+
+        <p class="description">{{ book.description }}</p>
+
+        <div class="metadata">
+          <div class="meta-item">
+            <span class="meta-label">Published</span>
+            <span class="meta-value">{{ book.publishedAt | date:'longDate' }}</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Added</span>
+            <span class="meta-value">{{ book.createdAt | date:'medium' }}</span>
+          </div>
+          <div class="meta-item" *ngIf="book.updatedAt">
+            <span class="meta-label">Last Updated</span>
+            <span class="meta-value">{{ book.updatedAt | date:'medium' }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-section" *ngIf="priceHistory.length > 0">
+      <h2 class="section-title">📈 Live Price History (Updates Every 5 Seconds)</h2>
+      <p class="chart-description">
+        This chart shows the last 30 price changes. The background worker randomly updates book prices every 5 seconds (±5-10% fluctuation).
+      </p>
+      <app-price-chart [priceHistory]="priceHistory" [bookTitle]="book.title"></app-price-chart>
+    </div>
+
+    <div class="info-box" *ngIf="priceHistory.length === 0">
+      <p>📊 No price history yet. The price simulation worker will update prices every 5 seconds.</p>
+      <p>Refresh this page in a few seconds to see the chart!</p>
+    </div>
+  </ng-container>
+</div>
